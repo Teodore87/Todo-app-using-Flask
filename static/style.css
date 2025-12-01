@@ -1,0 +1,114 @@
+/* Grundinställningar för hela sidan */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f9; /* Lätt ljusgrå, snäll mot ögonen */
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+  margin: 0;
+}
+
+/* "Kortet" som allting ligger i */
+.container {
+  background-color: white;
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.9); /* Ger en lätt skugga */
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Formuläret */
+form {
+  display: flex;
+  gap: 10px; /* Mellanrum mellan input och knapp */
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex-grow: 1; /* Ta så mycket plats som möjligt */
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #5c6bc0;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #3f51b5;
+}
+
+/* Listan */
+ul {
+  list-style: none; /* Tar bort prickarna */
+  padding: 0;
+}
+
+li {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 15px 10px;
+  display: flex; /* För att kunna lägga saker på rad */
+  justify-content: space-between; /* Puttar isär text och knappar */
+  align-items: center;
+}
+
+/* Gruppera knapparna till höger */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Länk-knapparna (Klar/Ta bort) */
+a.btn {
+  text-decoration: none;
+  padding: 10px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn-done {
+  color: #2e7d32;
+  background-color: #e8f5e9;
+}
+
+.btn-done:hover {
+  color: #e8f5e9;
+  background-color: #2e7d32;
+  transition: 0.3s;
+}
+
+.btn-delete {
+  color: #c62828;
+  background-color: #ffebee;
+}
+
+.btn-delete:hover {
+  color: #ffebee;
+  background-color: #c62828;
+  transition: 0.3s;
+}
+
+/* Tidsstämpeln */
+small {
+  display: block;
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 4px;
+}

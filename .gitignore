@@ -1,0 +1,5 @@
+.venvFlask/
+
+__pycache__/
+
+.vscode/

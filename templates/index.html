@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>To Do</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Min Todo-lista</h1>
+
+        <!-- Formulär för att lägga till todo-uppgifter -->
+        <form method="POST" action="/add">
+            <input type="text" name="todo" placeholder="Vad behöver göras?" required>
+            <input type="date" name="deadline">
+            <button type="submit">Lägg till</button>
+        </form>
+
+        <!-- for-loop (Jinja2-syntax) för att skriva ut uppgifterna i webbläsaren -->
+        <ul>
+            {% for task in mina_todos %}
+            <li>
+                <div>
+                    <span style="{% if task.done %} text-decoration: line-through; color: #aaa; {% endif %}">
+                        {{ task.task }}
+                    </span>
+                    {% if task.date %}
+                    <small>({{ task.date }})</small>
+                    {% endif %}
+
+                    {% if task.msg %}
+                    <br>
+                    <small style="color: {{ task.color }}; font-weight: bold;">
+                        {{ task.msg }}
+                    </small>
+                    {% endif %}
+                </div>
+
+                <div class="actions">
+                    <a href="/toggle/{{ loop.index0 }}" class="btn btn-done">
+                        {% if task.done %}Ångra{% else %}Klar{% endif %}
+                    </a>
+                    <a href="/delete/{{ loop.index0 }}" class="btn btn-delete">Ta bort</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+
+</html>
