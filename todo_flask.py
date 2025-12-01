@@ -1,8 +1,15 @@
 """ Todo-app som använder Flask """
 
 from flask import Flask, render_template, request, redirect, url_for
+# Flask: Gör så att Python kan prata "webb" (HTTP)
+# render_template: Kopplar ihop Python med HTML-filer
+# request: Flasks sätt att lyssna på - "Vad skickade användaren till mig?" (formulärdata)
+# redirect, url_for: Sidans "GPS", skickar användaren till rätt sida när det önskas
 from json_functions import *
+# json_functions: För att göra det snyggare och lite mer lättläst. (json_functions.py)
+# json: Gör om python-listor till text som kan sparas på disken. En "Översättare".
 from datetime import datetime
+# datetime: Pythons bibliotek för att kunna få fram datum och klockslag.
 
 app = Flask(__name__)
 
@@ -49,9 +56,9 @@ def add_todo():
 
     if adding_todo:                                 # <-- Extrakoll, spara bara om det faktiskt finns text
         current_todos = read_todos()                # <-- Hämtar lista
-        new_todo = {
+        new_todo = {                                # <-- Skapar ett Dictionary (ett objekt)
             "task": adding_todo,
-            "done": False,                          # <-- Inga uppgifter är klara från start
+            "done": False,                          # <-- Inga uppgifter är avklarade från start
             "date": time_stamp,                     # <-- Ny nyckel för timestamp
             "deadline": deadline_input,             # <-- Sparar datumet
         }
@@ -59,8 +66,8 @@ def add_todo():
         save_todos(current_todos)                   # <-- Sparar den nya listan
     return redirect(url_for('home'))
 
-# 1. <int:index> för att få med i routen
-@app.route('/delete/<int:index>')
+
+@app.route('/delete/<int:index>')                   # 1. <int:index> för att få med i routen. Tar emot index ifrån HTML-filen
 def remove_todo(index):                             # 2. Tar emot index-variabeln i funktionen
     current_todos = read_todos()
     try:
@@ -73,11 +80,9 @@ def remove_todo(index):                             # 2. Tar emot index-variabel
 @app.route('/toggle/<int:index>')
 def toggle_todo(index):
     todos = read_todos()
-
     try:
         todos[index]['done'] = not todos[index]['done']
         save_todos(todos)
     except IndexError:
         pass                                        # Om indexet är fel görs inget, bara skickar tillbaka
-
     return redirect(url_for('home'))
